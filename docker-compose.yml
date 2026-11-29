@@ -1,0 +1,38 @@
+# Telemetry stack: gnmic (collector) -> Prometheus (storage and alerts) -> Grafana (dashboards).
+# Host networking lets gnmic reach the switch management addresses and keeps the ports simple:
+#   gnmic metrics 9804, Prometheus 9090, Grafana 3000.
+# Pin the image tags to tested versions before use.
+services:
+  gnmic:
+    image: ghcr.io/openconfig/gnmic:latest
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./gnmic.yml:/app/gnmic.yml:ro
+    command: ["--config", "/app/gnmic.yml", "subscribe"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=${RETENTION:-14d}
+
+  grafana:
+    image: grafana/grafana:latest
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  prometheus-data:
+  grafana-data:

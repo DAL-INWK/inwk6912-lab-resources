@@ -1,0 +1,27 @@
+# Telemetry design variables for Lab 4.
+# This file is the design artifact: the subscriptions and intervals below are YOUR decisions.
+
+lab_name: dc-fabric            # name field of your netlab topology (container prefix clab-<lab_name>-)
+nodes: [r11, r12, r21, r22, r23]
+
+gnmi_port: 6030
+gnmi_user: admin
+gnmi_password: admin
+
+# How often Prometheus reads the gnmic endpoint. Keep it at or below the smallest sample interval.
+scrape_interval: 10s
+
+# What to subscribe to. mode is "sample" (needs interval) or "on_change".
+subscriptions:
+  - name: counters
+    path: /interfaces/interface[name=*]/state/counters
+    mode: sample
+    interval: 10s
+  - name: oper
+    path: /interfaces/interface[name=*]/state/oper-status
+    mode: on_change
+
+# Alert settings (used by templates/alerts.yml.j2)
+alert_for: 10s                 # how long a condition must hold before an alert fires
+util_alert_bps: 800000         # utilisation alert threshold in bits per second
+retention: 14d                 # Prometheus retention time

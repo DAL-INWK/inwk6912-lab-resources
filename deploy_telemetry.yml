@@ -1,0 +1,41 @@
+---
+# Deploys the telemetry stack from telemetry_vars.yml.
+# Run from this folder with the inventory that netlab generated:
+#   ansible-playbook -i ../topology/hosts.yml deploy_telemetry.yml
+# Re-run after every change to telemetry_vars.yml.
+
+- name: Enable gNMI on the fabric devices
+  hosts: all
+  gather_facts: false
+  tags: [gnmi]
+  tasks:
+    - name: Enable the gNMI server
+      arista.eos.eos_config:
+        lines:
+          - transport grpc default
+        parents: management api gnmi
+
+- name: Deploy the collector, database, and dashboards on the VM
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - telemetry_vars.yml
+  tasks:
+    - name: Render the configuration files
+      ansible.builtin.template:
+        src: "templates/{{ item.src }}"
+        dest: "{{ item.dest }}"
+        mode: "0644"
+      loop:
+        - { src: gnmic.yml.j2, dest: gnmic.yml }
+        - { src: prometheus.yml.j2, dest: prometheus.yml }
+        - { src: alerts.yml.j2, dest: alerts.yml }
+
+    - name: Start or update the stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ playbook_dir }}"
+        state: present
+        recreate: always
+      environment:
+        RETENTION: "{{ retention }}"
