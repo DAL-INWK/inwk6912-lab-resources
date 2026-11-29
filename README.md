@@ -1,3 +1,3 @@
-# INWK6912 Lab4 Kit
+# INWK6912 Lab5 Kit
 
-This branch includes resources for lab 4
+This branch includes resources for lab 5
