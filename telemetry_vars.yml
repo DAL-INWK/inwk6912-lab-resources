@@ -1,7 +1,7 @@
 # Telemetry design variables for Lab 4.
 # This file is the design artifact: the subscriptions and intervals below are YOUR decisions.
 
-lab_name: dc-fabric            # name field of your netlab topology (container prefix clab-<lab_name>-)
+lab_name: dc-fabric-2            # name field of your netlab topology
 nodes: [r11, r12, r21, r22, r23]
 
 gnmi_port: 6030
