@@ -158,8 +158,7 @@ Note: Use Appendix B for guidance.
 4. Repeat the above command for the BGP neighbor state and for the interface counters you plan to collect. Replace the path with this BGP path.
 
    ```text
-   /network-instances/network-instance[name=default]/protocols/
-   ...protocol[identifier=BGP][name=BGP]/bgp/neighbors/neighbor/state
+   /network-instances/network-instance[name=default]/protocols/protocol[identifier=BGP][name=BGP]/bgp/neighbors/neighbor/state
    ```
 
 5. Run a short subscription and watch the updates arrive. Stop it with Ctrl-C after a few updates.
