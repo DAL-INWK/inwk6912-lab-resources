@@ -103,7 +103,7 @@ The monitoring requirements for this fabric are M1 to M5 in Appendix A. They are
 
    | Metric | Req. | gNMI path | Mode | Interval | Why this interval |
    | :------ | :--- | :------- | :--- | :--- | :-------- |
-   | Inbound octets per interface | M1 | /interfaces /interface[name=*] /state/counters /in-octets | sample | 10 s | M1 needs a view every 30 s or better, and a counter sampled every 10 s gives three samples inside that window |
+   | Inbound octets per interface | M1 | /interfaces/interface[name=*]/state/counters/in-octets | sample | 10 s | M1 needs a view every 30 s or better, and a counter sampled every 10 s gives three samples inside that window |
 
 3. Estimate the cost of your plan with the formulas below. The fabric has 12 fabric interfaces (every link has two ends). Count only these. Assume 2 bytes of storage per sample after compression and 150 bytes per gNMI update on the wire.
 
@@ -380,9 +380,9 @@ The capabilities response answers *which models the device implements*, not *whi
    | Plan row | Model(s) to look for | Starting path |
    |---|---|---------|
    | Interface traffic | `openconfig- interfaces`, `openconfig- if-ethernet` | `/interfaces/interface[name=*]/state/counters` |
-   | Errors and discards | same as above | `.../state/counters/in-errors` etc. |
-   | Interface state | `openconfig- interfaces` | `.../state/oper-status` |
-   | BGP neighbor state | `openconfig- network-instance`, `openconfig-bgp` | `/network-instances/ network-instance[name=default]/ protocols/protocol[identifier=BGP][name=BGP]/ bgp/neighbors/neighbor/state` |
+   | Errors and discards | same as above | `/interfaces/interface[name=*]/state/counters/in-errors` etc. |
+   | Interface state | `openconfig- interfaces` | `/interfaces/interface[name=*]/state/oper-status` |
+   | BGP neighbor state | `openconfig- network-instance`, `openconfig-bgp` | `/network-instances/network-instance[name=default]/protocols/protocol[identifier=BGP][name=BGP]/bgp/neighbors/neighbor/state` |
 
 3. Read the model names carefully. Three prefixes carry meaning:
 
