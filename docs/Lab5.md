@@ -255,14 +255,17 @@ Requirement M1 says what the operator must see the traffic rate on every fabric 
 
 
    d. Scroll down and click Apply. You should see a dropdown menu of router names in the upper left side of the dashboard.
+   
    e. Click the Save button at the top right of the dashboard header to save your changes. Change the Title of dashboard to "Lab 5" before clicking Save.
 
-3. Add a panel for Inbound Traffic to the dashboard.
+4. Add a panel for Inbound Traffic to the dashboard.
 
    a. Click on Edit on the upper-hand side of the dashboard. Click on the "+" sign to add an element then add a Panel
 
    b. Click Configure visualization.
+
    c. Make sure Prometheus data source is selected.
+
    d. Click on the Code button and and enter:
 
       ```promql
@@ -276,10 +279,12 @@ Requirement M1 says what the operator must see the traffic rate on every fabric 
       - Unit: Go to panel settings on the right sidebar $\rightarrow$ Standard options $\rightarrow$ Unit $\rightarrow$ select data rate $\rightarrow$ bits/sec (SI) so Grafana scales kilo/mega/gigabits automatically.
 
 
-4. Add a panel for Outbound Traffic.
+6. Add a panel for Outbound Traffic.
 
    a. Duplicate the existing panel. Move the cursor to the upper-right corner of the panel, click on menu and select Duplicate.
+
    b. Change the title to Outbound Traffic (bps)
+
    c. Click on Edit Visualization and change the query to:
 
    ```promql
@@ -289,9 +294,10 @@ Requirement M1 says what the operator must see the traffic rate on every fabric 
    d. Click Back to go back to the dashboard
 
 
-5. Add a third panel for Interface State. This panel displays interface operational up/down status across all nodes simultaneously.
+8. Add a third panel for Interface State. This panel displays interface operational up/down status across all nodes simultaneously.
 
    a. Add a panel using similar steps to the above.
+
    b. Enter the following query:
 
       ```promql
@@ -310,7 +316,7 @@ Requirement M1 says what the operator must see the traffic rate on every fabric 
 
    e. Click Back to go back to the dashboard.
 
-6. Look at your dashboard while the traffic stream from Task 3 runs. Find the traffic from r21 to r23 on the interfaces of r21 and on the spine that carries it.
+10. Look at your dashboard while the traffic stream from Task 3 runs. Find the traffic from r21 to r23 on the interfaces of r21 and on the spine that carries it.
 
 ### Questions and Deliverables
 
